@@ -1,0 +1,10 @@
+#!/bin/sh
+# Started by the display manager: run the autostart programs, then dwm.
+
+# dwm does not reparent windows; without this some Java programs stay blank
+export _JAVA_AWT_WM_NONREPARENTING=1
+
+autostart="${XDG_CONFIG_HOME:-$HOME/.config}/dwm/autostart.sh"
+[ -r "$autostart" ] && sh "$autostart" &
+
+exec dwm

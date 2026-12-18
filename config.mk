@@ -6,6 +6,8 @@ VERSION = 6.8
 # paths
 PREFIX = /usr/local
 MANPREFIX = ${PREFIX}/share/man
+# where the display manager (ly) looks for X sessions
+XSESSIONS = /usr/share/xsessions
 
 X11INC = /usr/X11R6/include
 X11LIB = /usr/X11R6/lib

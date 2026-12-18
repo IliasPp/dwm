@@ -1,0 +1,7 @@
+#!/bin/sh
+# i3: bar { status_command i3status }
+# dwm shows the name of the root window, so feed it i3status line by line.
+# i3status uses the same config file as under i3.
+i3status | while IFS= read -r line; do
+	xsetroot -name "$line" || break
+done

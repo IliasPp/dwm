@@ -1,0 +1,4 @@
+#!/bin/sh
+# i3: $mod+Shift+e, with dmenu in place of i3-nagbar
+answer=$(printf 'No\nYes, exit dwm\n' | dmenu -p 'Exit dwm? This ends your X session.')
+[ "$answer" = 'Yes, exit dwm' ] && pkill -x -u "$(id -u)" dwm

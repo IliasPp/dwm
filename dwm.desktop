@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=dwm
+Comment=dynamic window manager
+Exec=PREFIX/bin/dwm-session
+TryExec=PREFIX/bin/dwm
+Type=Application
+DesktopNames=dwm

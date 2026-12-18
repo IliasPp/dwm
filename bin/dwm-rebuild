@@ -1,0 +1,10 @@
+#!/bin/sh
+# dwm's version of i3's "reload": compile and install the edited config.
+cd "${DWM_SRC:-${XDG_CONFIG_HOME:-$HOME/.config}/dwm}" || exit 1
+if make && sudo make install; then
+	printf '\nInstalled. Press Mod+Shift+r to restart dwm.\n'
+else
+	printf '\nBuild or install failed. The running dwm is unchanged.\n'
+fi
+printf 'Press Enter to close. '
+read -r _
