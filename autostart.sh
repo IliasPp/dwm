@@ -11,6 +11,9 @@ feh --no-fehbg --bg-fill "$HOME/Pictures/Wallpapers/1721933991304099.jpg" &
 # GTK theme, icons, cursor and fonts from Cinnamon's settings
 /usr/lib/cinnamon-settings-daemon/csd-xsettings &
 
+# Warmer colours at night
+redshift -c "${XDG_CONFIG_HOME:-$HOME/.config}/dwm/redshift.conf" &
+
 # Lock the screen before suspend
 xss-lock --transfer-sleep-lock -- i3lock --nofork &
 

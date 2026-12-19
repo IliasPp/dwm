@@ -8,7 +8,9 @@ dwm 6.8 with the keys, colours and bar of my [i3 config](https://github.com/Ilia
 | `autostart.sh` | Programs started at login. No rebuild needed. |
 | `i3like.c`, `i3like.h` | The i3 behaviour that stock dwm lacks |
 | `dwm.c` | Upstream, with small hooks into `i3like.c` |
-| `bin/` | `dwm-session`, `dwm-status`, `dwm-exit`, `dwm-rebuild` |
+| `i3status.conf` | What the bar shows |
+| `redshift.conf` | Night colours: temperatures and location |
+| `bin/` | `dwm-session`, `dwm-status`, `dwm-exit`, `dwm-rebuild`, `dwm-volume` |
 | `config.def.h` | Upstream's default config, unused, kept for comparison |
 
 ## Install
@@ -16,7 +18,7 @@ dwm 6.8 with the keys, colours and bar of my [i3 config](https://github.com/Ilia
 ```sh
 sudo pacman -S --needed base-devel libx11 libxft libxinerama xorg-xsetroot \
     xorg-setxkbmap alacritty dmenu i3status i3lock xss-lock feh brightnessctl \
-    libpulse psmisc dex network-manager-applet cinnamon-settings-daemon
+    libpulse dex network-manager-applet redshift cinnamon-settings-daemon
 cd ~/.config/dwm
 make
 sudo make install
@@ -56,6 +58,7 @@ On keys i3 left free:
 
 | Keys | Action |
 | --- | --- |
+| `Mod+n` | redshift off / on |
 | `Mod+z` | swap with master |
 | `Mod+i`, `Mod+Shift+i` | more / fewer windows in the master area |
 | `Mod+-`, `Mod+=` | narrower / wider master |

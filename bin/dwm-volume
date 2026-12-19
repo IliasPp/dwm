@@ -1,0 +1,24 @@
+#!/bin/sh
+# dwm-volume up|down|mute|micmute
+# Works with PipeWire (pipewire-pulse) and PulseAudio. Never goes above 100%.
+export LC_ALL=C
+step=10
+sink=@DEFAULT_SINK@
+
+case $1 in
+up)
+	pactl set-sink-mute $sink 0
+	now=$(pactl get-sink-volume $sink | grep -o '[0-9]*%' | head -n 1)
+	if [ "$((${now%\%} + step))" -le 100 ]; then
+		pactl set-sink-volume $sink "+$step%"
+	else
+		pactl set-sink-volume $sink 100%
+	fi ;;
+down)    pactl set-sink-volume $sink "-$step%" ;;
+mute)    pactl set-sink-mute $sink toggle ;;
+micmute) pactl set-source-mute @DEFAULT_SOURCE@ toggle ;;
+*)       echo "usage: dwm-volume up|down|mute|micmute" >&2; exit 1 ;;
+esac
+
+# redraw the bar now instead of at the next interval
+pkill -USR1 -x i3status

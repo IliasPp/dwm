@@ -62,8 +62,8 @@ static const Layout layouts[] = {
 /* helper for spawning shell commands in the pre dwm-5.0 fashion */
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
-/* i3: $refresh_i3status. The bar text comes from i3status, see bin/dwm-status */
-#define REFRESH " && killall -USR1 i3status"
+/* runs bin/dwm-volume from the repo, so edits to it need no rebuild */
+#define VOLUME(what) SHCMD("exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/dwm/bin/dwm-volume\" " what)
 
 /* commands */
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
@@ -71,20 +71,22 @@ static const char *dmenucmd[]  = { "dmenu_run", "-m", dmenumon, NULL };
 static const char *termcmd[]   = { "alacritty", NULL };
 static const char *exitcmd[]   = { "dwm-exit", NULL };
 static const char *reloadcmd[] = { "alacritty", "-e", "dwm-rebuild", NULL };
+static const char *redshift[]   = { "pkill", "-USR1", "-x", "redshift", NULL }; /* toggles it */
 static const char *brightdown[] = { "brightnessctl", "set", "5%-", NULL };
 static const char *brightup[]   = { "brightnessctl", "set", "5%+", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	/* volume and brightness */
-	{ 0, XF86XK_AudioRaiseVolume,   spawn, SHCMD("pactl set-sink-volume @DEFAULT_SINK@ +10%" REFRESH) },
-	{ 0, XF86XK_AudioLowerVolume,   spawn, SHCMD("pactl set-sink-volume @DEFAULT_SINK@ -10%" REFRESH) },
-	{ 0, XF86XK_AudioMute,          spawn, SHCMD("pactl set-sink-mute @DEFAULT_SINK@ toggle" REFRESH) },
-	{ 0, XF86XK_AudioMicMute,       spawn, SHCMD("pactl set-source-mute @DEFAULT_SOURCE@ toggle" REFRESH) },
+	{ 0, XF86XK_AudioRaiseVolume,   spawn, VOLUME("up") },
+	{ 0, XF86XK_AudioLowerVolume,   spawn, VOLUME("down") },
+	{ 0, XF86XK_AudioMute,          spawn, VOLUME("mute") },
+	{ 0, XF86XK_AudioMicMute,       spawn, VOLUME("micmute") },
 	{ 0, XK_F5,                     spawn, {.v = brightdown } },
 	{ 0, XK_F6,                     spawn, {.v = brightup } },
 	{ 0, XF86XK_MonBrightnessDown,  spawn, {.v = brightdown } },
 	{ 0, XF86XK_MonBrightnessUp,    spawn, {.v = brightup } },
+	{ MODKEY, XK_n,                 spawn, {.v = redshift } }, /* night colours off/on */
 
 	/* programs */
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
